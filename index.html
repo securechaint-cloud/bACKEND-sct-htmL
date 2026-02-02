@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Digitaler Produktpass – SecureChain Technologies</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ================== THEME ================== */
+:root{
+  --bg:#030712;
+  --bg2:#06122d;
+  --blue:#1f6bff;
+  --blue2:#00c2ff;
+  --blue3:#0b3bff;
+  --text:#eaf2ff;
+  --muted:#a9c3ff;
+  --line:rgba(168,200,255,.18);
+  --radius:18px;
+  --shadow:0 18px 45px rgba(0,20,60,.55);
+  --glow:0 0 18px rgba(0,194,255,.35),0 0 42px rgba(31,107,255,.25);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(1200px 600px at 20% 15%, rgba(0,194,255,.18), transparent 60%),
+    radial-gradient(900px 520px at 80% 30%, rgba(31,107,255,.16), transparent 60%),
+    linear-gradient(180deg,var(--bg),var(--bg2));
+  min-height:100vh;
+}
+
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+
+/* ================== HEADER ================== */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(3,7,18,.8);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav-container{
+  max-width:1120px;margin:auto;
+  padding:.9rem 1.25rem;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.logo{
+  display:flex;align-items:center;gap:.6rem;
+  font-weight:800;letter-spacing:.08em;
+  text-transform:uppercase;font-size:.85rem;
+}
+.logo img{height:28px;border-radius:10px;box-shadow:var(--glow)}
+nav ul{display:flex;gap:1.25rem;list-style:none}
+nav a{opacity:.85}
+nav a:hover{opacity:1}
+.right-actions{display:flex;gap:.6rem}
+
+/* ================== BUTTONS ================== */
+.btn-primary{
+  background:linear-gradient(135deg,var(--blue3),var(--blue2));
+  color:var(--text);border:none;cursor:pointer;
+  border-radius:9999px;padding:.55rem 1.1rem;
+  box-shadow:var(--glow);
+}
+.btn-secondary{
+  border:1px solid rgba(168,200,255,.35);
+  background:rgba(6,18,45,.45);
+  color:var(--text);cursor:pointer;
+  border-radius:9999px;padding:.55rem 1.05rem;
+}
+
+/* ================== MAIN ================== */
+main{max-width:1120px;margin:auto;padding:2.6rem 1.25rem 4rem}
+
+/* HERO */
+.hero{
+  border-radius:26px;border:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(6,18,45,.78),rgba(3,7,18,.78));
+  box-shadow:var(--shadow);
+  padding:2.2rem;
+  display:grid;grid-template-columns:3fr 2fr;gap:2rem;
+}
+.hero h1{font-size:clamp(2rem,3vw,3rem);margin-bottom:1rem}
+.hero h1 span{
+  background:linear-gradient(90deg,var(--blue2),var(--blue));
+  -webkit-background-clip:text;color:transparent;
+}
+.hero-sub{color:rgba(234,242,255,.85);margin-bottom:1.2rem}
+.hero-badges{display:flex;gap:.5rem;flex-wrap:wrap}
+.badge{
+  font-size:.75rem;padding:.25rem .7rem;border-radius:9999px;
+  border:1px solid rgba(168,200,255,.25)
+}
+.hero-card{
+  border:1px solid rgba(168,200,255,.22);
+  border-radius:var(--radius);
+  padding:1.2rem;background:rgba(6,18,45,.75)
+}
+
+/* SECTIONS */
+section{margin-top:3rem}
+.tagline{font-size:.8rem;text-transform:uppercase;color:var(--muted)}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+
+/* CARDS / ACCORDION */
+.card{
+  border:1px solid rgba(168,200,255,.18);
+  border-radius:var(--radius);
+  padding:1.1rem;
+  background:rgba(6,18,45,.6);
+  cursor:pointer;
+}
+.card h3{display:flex;justify-content:space-between}
+.expand{
+  max-height:0;overflow:hidden;opacity:0;
+  transition:.25s ease;
+  border-top:1px solid rgba(168,200,255,.14);
+  margin-top:.8rem;padding-top:0;
+}
+.card.open .expand{
+  max-height:400px;opacity:1;padding-top:.8rem
+}
+
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.step{border:1px solid rgba(168,200,255,.18);border-radius:var(--radius);padding:1rem}
+
+/* CONTACT */
+.contact-box{
+  display:grid;grid-template-columns:2fr 2fr;gap:1.2rem;
+  border:1px solid rgba(168,200,255,.2);
+  border-radius:22px;padding:1.3rem;
+}
+.contact-box input,.contact-box textarea{
+  width:100%;margin-bottom:.7rem;
+  padding:.65rem;border-radius:12px;
+  border:1px solid rgba(168,200,255,.18);
+  background:rgba(6,18,45,.5);color:var(--text)
+}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--line);
+  padding:1.3rem;text-align:center;
+  font-size:.85rem;color:var(--muted)
+}
+
+/* MODALS */
+.modal-overlay{
+  position:fixed;inset:0;display:none;
+  background:rgba(0,5,20,.75);
+  align-items:center;justify-content:center;z-index:999
+}
+.modal{
+  background:rgba(6,18,45,.95);
+  border:1px solid rgba(168,200,255,.25);
+  border-radius:20px;padding:1.3rem;
+  width:min(420px,95%)
+}
+.modal input{
+  width:100%;margin-bottom:.7rem;
+  padding:.65rem;border-radius:12px;
+  border:1px solid rgba(168,200,255,.18);
+  background:rgba(6,18,45,.5);color:var(--text)
+}
+.link{background:none;border:none;color:var(--blue2);cursor:pointer}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero,.grid-3,.steps,.contact-box{grid-template-columns:1fr}
+  nav ul{display:none}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="nav-container">
+  <div class="logo">
+    <img src="assets/logo-securechain.png" alt="">
+    SecureChain Technologies
+  </div>
+  <nav>
+    <ul>
+      <li><a href="#mehrwert">Mehrwert</a></li>
+      <li><a href="#funktion">Funktion</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </nav>
+  <div class="right-actions">
+    <button class="btn-secondary" onclick="openModal('login')">Log In</button>
+    <button class="btn-primary" onclick="openModal('register')">Registrieren</button>
+  </div>
+</div>
+</header>
+
+<main>
+
+<section class="hero">
+<div>
+  <h1>Der <span>digitale Produktpass</span><br>der Vertrauen nachweisbar macht</h1>
+  <p class="hero-sub">Sicherheit, Transparenz & CRA-Compliance – klar und überprüfbar.</p>
+  <div class="hero-badges">
+    <span class="badge">CRA-ready</span>
+    <span class="badge">Audit-Trail</span>
+    <span class="badge">SBOM</span>
+  </div>
+</div>
+<div class="hero-card">
+  ✔ Manipulationssicher<br>
+  ✔ Automatische Nachweise<br>
+  ✔ Eine Datenquelle
+</div>
+</section>
+
+<section id="mehrwert">
+<div class="tagline">Mehrwert</div>
+<div class="grid-3">
+  <div class="card" onclick="toggle(this)">
+    <h3>Integrität ›</h3>
+    <div class="expand">
+      Daten bleiben unverändert, versioniert und auditfest.
+    </div>
+  </div>
+  <div class="card" onclick="toggle(this)">
+    <h3>Compliance ›</h3>
+    <div class="expand">
+      CRA-Nachweise automatisch & strukturiert.
+    </div>
+  </div>
+  <div class="card" onclick="toggle(this)">
+    <h3>Vertrauen ›</h3>
+    <div class="expand">
+      Alle sehen dieselbe verifizierte Wahrheit.
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="funktion">
+<div class="tagline">So funktioniert’s</div>
+<div class="steps">
+  <div class="step card" onclick="toggle(this)">
+    <strong>Daten erfassen</strong>
+    <div class="expand">SBOM, Updates, Zertifikate sammeln.</div>
+  </div>
+  <div class="step card" onclick="toggle(this)">
+    <strong>Validieren & verankern</strong>
+    <div class="expand">Prüfen, versionieren, absichern.</div>
+  </div>
+  <div class="step card" onclick="toggle(this)">
+    <strong>Bereitstellen</strong>
+    <div class="expand">Rollenbasierter Zugriff & Audit-Trail.</div>
+  </div>
+</div>
+</section>
+
+<section id="kontakt">
+<div class="tagline">Kontakt</div>
+<div class="contact-box">
+  <div>
+    <input placeholder="Name">
+    <input placeholder="E-Mail">
+    <textarea placeholder="Nachricht"></textarea>
+    <button class="btn-primary" style="width:100%">Senden</button>
+  </div>
+  <div>
+    <strong>SecureChain Technologies</strong><br>
+    📍 Berlin, Deutschland<br>
+    📞 <a href="tel:+493097864523">+49 30 97864523</a><br>
+    📞 <a href="tel:+4917661453678">+49 176 61453678</a><br>
+    ✉️ <a href="mailto:kontakt@securechain.tech">kontakt@securechain.tech</a>
+  </div>
+</div>
+</section>
+
+</main>
+
+<footer>
+© 2026 SecureChain Technologies<br>
+<em>Security you can prove. Transparency you can trust.</em>
+</footer>
+
+<!-- LOGIN + 2FA -->
+<div class="modal-overlay" id="login">
+<div class="modal">
+  <h3>Log In</h3>
+  <input placeholder="E-Mail">
+  <input type="password" placeholder="Passwort">
+  <button class="btn-primary" onclick="next2FA()">Weiter</button>
+</div>
+</div>
+
+<div class="modal-overlay" id="twofa">
+<div class="modal">
+  <h3>2-Faktor-Authentifizierung</h3>
+  <input placeholder="6-stelliger Code">
+  <button class="btn-primary" onclick="closeAll()">Anmelden</button>
+</div>
+</div>
+
+<div class="modal-overlay" id="register">
+<div class="modal">
+  <h3>Registrieren</h3>
+  <input placeholder="Name">
+  <input placeholder="E-Mail">
+  <input type="password" placeholder="Passwort">
+  <button class="btn-primary" onclick="closeAll()">Konto erstellen</button>
+</div>
+</div>
+
+<script>
+function toggle(el){el.classList.toggle("open")}
+function openModal(id){document.getElementById(id).style.display="flex"}
+function closeAll(){document.querySelectorAll('.modal-overlay').forEach(m=>m.style.display="none")}
+function next2FA(){closeAll();openModal('twofa')}
+</script>
+
+</body>
+</html>
